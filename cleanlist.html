@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formatador de Telefones para WhatsApp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #25D366;
+            --primary-dark: #128C7E;
+            --secondary: #54656F;
+            --light: #F0F2F5;
+            --dark: #1F2C34;
+            --gray: #8696A0;
+            --success: #25D366;
+            --warning: #FFC107;
+            --danger: #DC3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+        }
+
+        header {
+            background: var(--dark);
+            color: white;
+            padding: 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--primary);
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            color: var(--light);
+        }
+
+        .content {
+            padding: 30px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        @media (max-width: 900px) {
+            .content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .upload-section, .preview-section {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .upload-area {
+            border: 2px dashed var(--gray);
+            padding: 40px 20px;
+            text-align: center;
+            margin: 20px 0;
+            border-radius: 8px;
+            background-color: white;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--primary);
+            background-color: #e8f4ff;
+        }
+
+        .upload-icon {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            box-shadow: 0 4px 6px rgba(50, 50, 93, 0.11), 0 1px 3px rgba(0, 0, 0, 0.08);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 7px 14px rgba(50, 50, 93, 0.1), 0 3px 6px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn:disabled {
+            background-color: var(--gray);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background-color: #3c4b54;
+        }
+
+        .progress-container {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            margin: 20px 0;
+            overflow: hidden;
+            display: none;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--success) 100%);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.3s;
+        }
+
+        .result-box {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+        }
+
+        .phone-item {
+            padding: 12px;
+            border-bottom: 1px solid #dee2e6;
+            font-family: monospace;
+            font-size: 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .phone-item:last-child {
+            border-bottom: none;
+        }
+
+        .phone-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            color: var(--secondary);
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: color 0.2s;
+        }
+
+        .action-btn:hover {
+            color: var(--primary);
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+            font-weight: 600;
+            background: var(--dark);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .instructions {
+            background-color: #E8F4FF;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .instructions h3 {
+            margin-bottom: 10px;
+            color: var(--primary-dark);
+        }
+
+        .instructions ul {
+            padding-left: 20px;
+        }
+
+        .instructions li {
+            margin-bottom: 8px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #dee2e6;
+            background-color: var(--light);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: white;
+            padding: 12px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .feature i {
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                border-radius: 10px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .upload-area {
+                padding: 25px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <h1>Formatador de Telefones</h1>
+                    <p class="subtitle">Preparação de números para integração com WhatsApp</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="upload-section">
+                <h2 class="section-title"><i class="fas fa-file-upload"></i> Upload da Planilha</h2>
+
+                <div class="instructions">
+                    <h3>Como usar:</h3>
+                    <ul>
+                        <li>Faça upload de uma planilha CSV ou Excel</li>
+                        <li>O sistema identificará automaticamente a coluna de telefones</li>
+                        <li>Os números serão formatados para o padrão WhatsApp</li>
+                        <li>Exporte a lista formatada para uso em sua campanha</li>
+                    </ul>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Processamento rápido</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-database"></i>
+                        <span>Suporte a grandes volumes</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Validação de números</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Processamento local</span>
+                    </div>
+                </div>
+
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <p>Arraste e solte sua planilha aqui ou</p>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                    <button class="btn" onclick="document.getElementById('fileInput').click()" style="margin-top: 15px;">
+                        <i class="fas fa-file-excel"></i> Selecione o arquivo
+                    </button>
+                </div>
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px;">Processando arquivo... <span id="progressText">0%</span></p>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <h2 class="section-title"><i class="fas fa-eye"></i> Prévia dos Resultados</h2>
+
+                <div class="result-box" id="phoneList">
+                    <p class="placeholder-text" style="text-align: center; color: var(--gray); padding: 30px;">
+                        Os números formatados aparecerão aqui após o processamento
+                    </p>
+                </div>
+
+                <div class="stats">
+                    <span>Total: <span id="totalCount">0</span> telefones</span>
+                    <span>Válidos: <span id="validCount">0</span></span>
+                    <span>Tempo: <span id="processTime">0</span>s</span>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn" onclick="downloadCSV()" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> Baixar CSV
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAll()">
+                        <i class="fas fa-trash"></i> Limpar Tudo
+                    </button>
+                </div>
+
+                <div class="instructions">
+                    <h3>Formatação aplicada:</h3>
+                    <ul>
+                        <li>Remoção de todos os caracteres especiais</li>
+                        <li>Remoção do código do país "55"</li>
+                        <li>Validação de números brasileiros</li>
+                        <li>Padronização para o formato WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Sistema de Formatação de Telefones para WhatsApp &copy; 2023 | Desenvolvido para otimizar processos de comunicação</p>
+        </footer>
+    </div>
+
+    <!-- Bibliotecas -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script>
+        let formattedPhones = [];
+        let startTime = 0;
+
+        // Configurações de otimização
+        const BATCH_SIZE = 5000;
+        const UPDATE_INTERVAL = 100;
+
+        document.getElementById('fileInput').addEventListener('change', handleFile);
+
+        const dropArea = document.getElementById('dropArea');
+        dropArea.addEventListener('dragover', handleDragOver);
+        dropArea.addEventListener('dragleave', handleDragLeave);
+        dropArea.addEventListener('drop', handleDrop);
+
+        function handleDragOver(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropArea.classList.add('dragover');
+        }
+
+        function handleDragLeave(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropArea.classList.remove('dragover');
+        }
+
+        function handleDrop(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            dropArea.classList.remove('dragover');
+
+            const files = e.dataTransfer.files;
+            if (files.length) {
+                handleFile({ target: { files } });
+            }
+        }
+
+        function handleFile(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            // Reiniciar variáveis
+            formattedPhones = [];
+            startTime = performance.now();
+
+            showLoading(true);
+            document.getElementById('progressContainer').style.display = 'block';
+
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    processExcelFile(e.target.result, file.name);
+                } catch (error) {
+                    alert('Erro ao processar o arquivo: ' + error.message);
+                    showLoading(false);
+                }
+            };
+
+            if (file.name.endsWith('.csv')) {
+                reader.readAsText(file);
+            } else {
+                reader.readAsArrayBuffer(file);
+            }
+        }
+
+        function processExcelFile(data, fileName) {
+            let workbook;
+            let jsonData;
+
+            if (fileName.endsWith('.csv')) {
+                jsonData = XLSX.utils.sheet_to_json(XLSX.utils.csv_to_sheet(data));
+            } else {
+                workbook = XLSX.read(data, { type: 'array' });
+                const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
+                jsonData = XLSX.utils.sheet_to_json(firstSheet);
+            }
+
+            // Processar em lotes para não travar a UI
+            processInBatches(jsonData);
+        }
+
+        function processInBatches(data) {
+            const totalRows = data.length;
+            const phoneColumn = findPhoneColumn(data[0]);
+
+            if (!phoneColumn) {
+                alert('Não foi possível encontrar uma coluna de telefone na planilha. Verifique se a planilha possui uma coluna com "telefone", "celular" ou similar.');
+                showLoading(false);
+                return;
+            }
+
+            let processed = 0;
+            const totalBatches = Math.ceil(totalRows / BATCH_SIZE);
+
+            function processBatch(batchIndex) {
+                const start = batchIndex * BATCH_SIZE;
+                const end = Math.min(start + BATCH_SIZE, totalRows);
+
+                // Processar lote atual
+                for (let i = start; i < end; i++) {
+                    const row = data[i];
+                    const phone = row[phoneColumn];
+                    if (phone) {
+                        const formatted = formatPhone(phone.toString());
+                        if (formatted) {
+                            formattedPhones.push(formatted);
+                        }
+                    }
+                    processed++;
+                }
+
+                // Atualizar progresso
+                const progress = Math.round((processed / totalRows) * 100);
+                updateProgress(progress);
+
+                // Processar próximo lote ou finalizar
+                if (end < totalRows) {
+                    setTimeout(() => processBatch(batchIndex + 1), 0);
+                } else {
+                    // Finalizado
+                    const endTime = performance.now();
+                    const processTime = ((endTime - startTime) / 1000).toFixed(2);
+                    document.getElementById('processTime').textContent = processTime;
+
+                    displayResults();
+                    showLoading(false);
+                    document.getElementById('downloadBtn').disabled = false;
+                }
+            }
+
+            // Iniciar processamento em lotes
+            processBatch(0);
+        }
+
+        function findPhoneColumn(firstRow) {
+            const phoneKeywords = ['telefone', 'phone', 'celular', 'mobile', 'tel', 'fone', 'contato', 'number', 'whatsapp'];
+
+            for (const key in firstRow) {
+                const lowerKey = key.toLowerCase();
+                if (phoneKeywords.some(kw => lowerKey.includes(kw))) {
+                    return key;
+                }
+            }
+
+            // Se não encontrar por nome, tenta encontrar por conteúdo
+            for (const key in firstRow) {
+                const value = firstRow[key]?.toString();
+                if (value && /[\d()-\s]+/.test(value)) {
+                    return key;
+                }
+            }
+
+            return null;
+        }
+
+        function formatPhone(phone) {
+            // Remove todos os caracteres não numéricos
+            let cleaned = phone.replace(/\D/g, '');
+
+            // Remove o 55 do início (código do Brasil)
+            if (cleaned.startsWith('55')) {
+                cleaned = cleaned.substring(2);
+            }
+
+            // Verifica se é um número válido (mínimo 8 dígitos para fixo, 9 para móvel)
+            if (cleaned.length >= 8 && cleaned.length <= 11) {
+                return cleaned;
+            }
+
+            return null;
+        }
+
+        function updateProgress(percent) {
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = percent + '%';
+        }
+
+        function displayResults() {
+            const phoneList = document.getElementById('phoneList');
+            const totalCount = document.getElementById('totalCount');
+            const validCount = document.getElementById('validCount');
+
+            totalCount.textContent = formattedPhones.length.toLocaleString();
+            validCount.textContent = formattedPhones.length.toLocaleString();
+
+            if (formattedPhones.length === 0) {
+                phoneList.innerHTML = '<p class="placeholder-text" style="text-align: center; color: var(--gray); padding: 30px;">Nenhum telefone válido encontrado na planilha.</p>';
+            } else {
+                // Mostrar apenas uma amostra para não sobrecarregar a UI
+                let html = '';
+                const sampleSize = Math.min(formattedPhones.length, 100);
+
+                for (let i = 0; i < sampleSize; i++) {
+                    html += `<div class="phone-item">
+                                <span>${formattedPhones[i]}</span>
+                                <div class="phone-actions">
+                                    <button class="action-btn" onclick="copyToClipboard('${formattedPhones[i]}')">
+                                        <i class="fas fa-copy"></i>
+                                    </button>
+                                    <button class="action-btn" onclick="testWhatsApp('${formattedPhones[i]}')">
+                                        <i class="fab fa-whatsapp"></i>
+                                    </button>
+                                </div>
+                             </div>`;
+                }
+
+                if (formattedPhones.length > 100) {
+                    html += `<div class="phone-item" style="justify-content: center; font-weight: bold;">
+                                ... e mais ${(formattedPhones.length - 100).toLocaleString()} números
+                             </div>`;
+                }
+
+                phoneList.innerHTML = html;
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert(`Número ${text} copiado para a área de transferência!`);
+            });
+        }
+
+        function testWhatsApp(number) {
+            window.open(`https://wa.me/55${number}`, '_blank');
+        }
+
+        function downloadCSV() {
+            if (formattedPhones.length === 0) return;
+
+            const csvContent = "data:text/csv;charset=utf-8,Telefone\n" +
+                              formattedPhones.join('\n');
+
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'telefones_whatsapp_formatados.csv');
+            document.body.appendChild(link);
+
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function clearAll() {
+            formattedPhones = [];
+            document.getElementById('phoneList').innerHTML = '<p class="placeholder-text" style="text-align: center; color: var(--gray); padding: 30px;">Os números formatados aparecerão aqui após o processamento</p>';
+            document.getElementById('totalCount').textContent = '0';
+            document.getElementById('validCount').textContent = '0';
+            document.getElementById('processTime').textContent = '0';
+            document.getElementById('fileInput').value = '';
+            document.getElementById('downloadBtn').disabled = true;
+        }
+
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+            document.getElementById('progressContainer').style.display = show ? 'block' : 'none';
+            if (!show) {
+                document.getElementById('progressBar').style.width = '0%';
+            }
+        }
+    </script>
+</body>
+</html>

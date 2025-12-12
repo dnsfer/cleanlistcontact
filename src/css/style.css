@@ -1,0 +1,317 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+  --primary: #3db4a4;
+  --primary-dark: #23727c;
+  --secondary: #54656f;
+  --light: #f6f7fa;
+  --dark: #1f2c34;
+  --gray: #a5acb142;
+  --success: #25d366;
+  --warning: #ffc107;
+  --danger: #dc3545;
+
+  --font-text: 'Poppins', sans-serif;
+  --title-font: 'Raleway', sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-text);
+  background: linear-gradient(135deg, var(--primary) 30%, var(--primary-dark) 70%);
+  color: var(--dark);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: rgb(229, 237, 238);
+  border-radius: 15px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+header {
+  background: var(--dark);
+  color: var(--light);
+  padding: 18px;
+  text-align: center;
+  position: relative;
+  border-radius: 45px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  margin-bottom: 20px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  font-family: var(--title-font);
+}
+
+.content {
+  padding: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.upload-section,
+.preview-section {
+  background: #ebebeb;
+  padding: 25px;
+  border-radius: 30px;
+  box-shadow: 0 4px 15px rgba(116, 115, 115, 0.5);
+}
+
+.section-title {
+  font-size: 1.4rem;
+  margin-bottom: 15px;
+  font-family: var(--font-text);
+  color: var(--dark);
+  padding-bottom: 8px;
+  position: absolute;
+}
+
+.section-title {
+  position: relative;
+  display: inline-block;
+  font-family: var(--title-font);
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 70%;
+  height: 3.5px;
+  background: var(--primary);
+  margin: 5px;
+  border-radius: 5px;
+  left: 0;
+}
+
+.upload-area {
+  border: 2px dashed var(--dark);
+  padding: 40px 20px;
+  text-align: center;
+  margin: 20px 0;
+  border-radius: 8px;
+  background-color: var(--light);
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+  background-color: var(--gray);
+  border-color: var(--primary);
+}
+
+.upload-icon{
+    font-size: 3.5rem;
+    color: var(--primary);
+}
+
+.btn{
+    display: inline-block;
+    padding: 14px 30px;
+    background: var(--primary);
+    color: #f5f5f5;
+    border: none;
+    border-radius: 30px;
+    box-shadow: 0 4px 6px rgba(34, 34, 63, 0.185),
+    0 1px 3px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn:hover{
+    background-color: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 14px rgba(50, 50, 90, 0.2), 0 3px 6px rgba(0, 0, 0, 0.08);
+}
+
+.btn:active{
+    transform: translateY(0);
+}
+
+.btn:disabled{
+    background-color: var(--gray);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-secondary{
+    background-color: var(--secondary);
+}
+
+.btn-secondary:hover{
+    background-color: var(--dark);
+}
+
+.progress-container{
+    height: 12px;
+    background-color: var(--light);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+    display: none;
+}
+
+.progress-bar{
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary) 30%, var(--success) 70%);
+    border-radius: 10px;
+    width: 0%;
+    transition: width .3s;
+}
+
+.result-box{
+    background-color: var(--gray);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--light);
+}
+
+.phone-item{
+    padding: 12px;
+    border-bottom: 1px solid var(--light);
+    font-family: var(--font-text);
+    font-size: 1.1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.phone-item:last-child{
+    border-bottom: none;
+}
+
+.phone-actions{
+    display: flex;
+    gap: 10px;
+}
+
+.action-btn{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.2rem;
+    color: var(--secondary);
+    transition: color .2s;
+}
+
+.action-btn:hover{
+    color: var(--dark);
+}
+
+.stats{
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+    font-weight: 600;
+    background: var(--dark);
+    color: var(--light);
+    padding: 15px 20px;
+    border-radius: 25px;
+}
+
+.loading{
+    display: none;
+    text-align: center;
+}
+
+
+.spinner{
+    border: 4px solid rgba(0, 0, 0, 0.1);
+    border-left-color: var(--primary);
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+    animation: spin 1s linear infinite;
+    margin: 0 auto;
+}
+
+@keyframes spin{
+    0%{
+        transform: rotate(0deg);
+    }
+    100%{
+        transform: rotate(360deg);
+    }
+}
+
+.instructions{
+    background-color: var(--gray);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+}
+
+.instructions h3{
+    margin-bottom: 10px;
+    color: var(--segondary);
+}
+
+.instructions ul{
+    padding-left: 20px;
+}
+
+.instructions li{
+    margin-bottom: 8px;
+}
+
+footer{
+    text-align: center;
+    padding: 15px;
+    font-size: 0.9rem;
+    color: var(--light);
+    margin-top: 30px;
+    border-top: 1px solid var(--light);
+    background-color: var(--dark);
+    border-radius: 0 0 15px 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.feature-grid{
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.feature{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFFFFF;
+    padding: 12px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.feature i{
+    color: var(--primary);
+    font-size: 1.5rem;
+}

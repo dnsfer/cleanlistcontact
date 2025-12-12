@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+        <script src="js/script.js" defer></script>
+        <link rel="stylesheet" href="./src/css/style.css">
+        <title>Get - Clean Sheets</title>
+</head>
+<body>
+     <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="js/script.js" defer></script>
+    <link rel="stylesheet" href="./src/css/style.css">
+    <title>Get - Clean Sheets</title>
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>Get - Clean Sheets</h1>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="content">
+
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h2 class="section-title"><i class="fas fa-file-upload"></i> Upload da Planilha</h2>
+
+                <div class="instructions">
+                    <h3>Como usar:</h3>
+                    <ul>
+                        <li>Faça upload de uma planilha CSV ou Excel</li>
+                        <li>O sistema identificará automaticamente a coluna de telefones</li>
+                        <li>Os números serão formatados para o padrão WhatsApp</li>
+                        <li>Exporte a lista formatada para uso em sua campanha</li>
+                    </ul>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature">
+                        <i class="fas fa-bolt"></i>
+                        <span>Processamento rápido</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-database"></i>
+                        <span>Suporte a grandes volumes</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Validação de números</span>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Processamento local</span>
+                    </div>
+                </div>
+
+                <div class="upload-area" id="dropArea">
+                    <div class="upload-icon"><i class="fas fa-cloud-upload-alt"></i></div>
+                    <p>Arraste e solte sua planilha aqui ou</p>
+                    <input type="file" id="fileInput" accept=".csv,.xlsx,.xls" style="display: none;">
+                    <button class="btn" onclick="document.getElementById('fileInput').click()" style="margin-top: 15px;">
+                        <i class="fas fa-file-excel"></i> Selecione o arquivo
+                    </button>
+                </div>
+
+                <div class="progress-container" id="progressContainer">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-top: 10px;">Processando arquivo... <span id="progressText">0%</span></p>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <h2 class="section-title"><i class="fas fa-eye"></i> Prévia dos Resultados</h2>
+
+                <div class="result-box" id="phoneList">
+                    <p class="placeholder-text" style="text-align: center; padding: 30px;">
+                        Os números formatados aparecerão aqui após o processamento
+                    </p>
+                </div>
+
+                <div class="stats">
+                    <span>Total: <span id="totalCount">0</span> telefones</span>
+                    <span>Válidos: <span id="validCount">0</span></span>
+                    <span>Tempo: <span id="processTime">0</span>s</span>
+                </div>
+
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button class="btn" onclick="downloadCSV()" id="downloadBtn" disabled>
+                        <i class="fas fa-download"></i> Baixar CSV
+                    </button>
+                    <button class="btn btn-secondary" onclick="clearAll()">
+                        <i class="fas fa-trash"></i> Limpar Tudo
+                    </button>
+                </div>
+
+                <div class="instructions">
+                    <h3>Formatação aplicada:</h3>
+                    <ul>
+                        <li>Remoção de todos os caracteres especiais</li>
+                        <li>Remoção do código do país "55"</li>
+                        <li>Validação de números brasileiros</li>
+                        <li>Padronização para o formato WhatsApp</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+        <footer>
+            <p>Get - Clean Sheets© 2025</p>
+        </footer>
+    </div>
+
+</body>
+</html>
+
+
+
+</body>
+</html>
